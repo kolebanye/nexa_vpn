@@ -1,0 +1,438 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap&subset=cyrillic,cyrillic-ext,latin");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f7f5ff;
+  --background-secondary: #ece8ff;
+  --surface: #ffffff;
+  --surface-dark: #17131f;
+
+  --primary: #6c4dff;
+  --primary-light: #9d8cff;
+  --primary-dark: #4e32d8;
+
+  --accent-pink: #db77ff;
+  --accent-blue: #5a8cff;
+
+  --text-main: #19151f;
+  --text-secondary: #4f495b;
+  --text-light: #ffffff;
+
+  --success: #36c978;
+  --warning: #ffaf45;
+  --danger: #ff5f76;
+}
+
+body {
+  width: 100dvw;
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--text-main);
+  font-family: "Manrope", sans-serif;
+  font-weight: 500;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* The decorative face used by the original project (Zentry) is replaced
+   by Space Grotesk, which fully supports Cyrillic. */
+@layer base {
+  @font-face {
+    font-family: "circular-web";
+    src: local("Manrope");
+  }
+  @font-face {
+    font-family: "general";
+    src: local("Manrope");
+  }
+  @font-face {
+    font-family: "robert-medium";
+    src: local("Inter");
+  }
+  @font-face {
+    font-family: "robert-regular";
+    src: local("Inter");
+  }
+}
+
+@layer utilities {
+  .border-hsla {
+    @apply border border-white/20;
+  }
+
+  /* Keeps light text crisp and readable when it sits over video/imagery,
+     so it never blends into the media or the card border. Inherited by any
+     nested <b> accent letters. */
+  .text-shadow-media {
+    text-shadow:
+      0 1px 2px rgba(9, 6, 18, 0.55),
+      0 2px 14px rgba(9, 6, 18, 0.4);
+  }
+
+  .text-shadow-soft {
+    text-shadow: 0 1px 8px rgba(9, 6, 18, 0.45);
+  }
+
+  .nav-hover-btn {
+    @apply relative ms-10 font-general text-xs uppercase tracking-wide text-ink-light after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-primary-light after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.65_0.05_0.36_1)] hover:after:origin-bottom-left hover:after:scale-x-100 cursor-pointer;
+  }
+
+  /* Nav link on light background (used before scroll) */
+  .nav-hover-btn-dark {
+    @apply relative ms-10 font-general text-xs uppercase tracking-wide text-ink after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.65_0.05_0.36_1)] hover:after:origin-bottom-left hover:after:scale-x-100 cursor-pointer;
+  }
+
+  .floating-nav {
+    @apply rounded-2xl border border-primary/15 bg-white/95 shadow-glow-sm;
+  }
+
+  .absolute-center {
+    @apply absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%];
+  }
+
+  .flex-center {
+    @apply flex justify-center items-center;
+  }
+
+  .mask-clip-path {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* Decorative letters inside <b> tags of titles */
+  .special-font b {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  /* On dark media the mid-purple accent loses contrast — brighten it so the
+     letter reads clearly against video and dark cards. */
+  .text-ink-light .special-font b,
+  .special-font.text-ink-light b,
+  .\!text-ink-light .special-font b,
+  .special-font.\!text-ink-light b {
+    color: var(--primary-light);
+  }
+
+  .hero-heading {
+    @apply uppercase font-grotesk font-bold text-5xl sm:right-10 sm:text-7xl md:text-9xl lg:text-[11rem];
+    letter-spacing: -0.02em;
+    text-shadow:
+      0 2px 4px rgba(9, 6, 18, 0.45),
+      0 6px 30px rgba(9, 6, 18, 0.35);
+  }
+
+  /* Staggered entrance for the hero copy. CSS-driven (with fill-mode forwards)
+     so the text always ends up visible — never left hidden if a script stalls. */
+  .hero-reveal {
+    opacity: 0;
+    animation: hero-in 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .hero-reveal:nth-child(1) {
+    animation-delay: 0.3s;
+  }
+  .hero-reveal:nth-child(2) {
+    animation-delay: 0.45s;
+  }
+  .hero-reveal:nth-child(3) {
+    animation-delay: 0.6s;
+  }
+
+  .about-subtext {
+    @apply absolute bottom-[-80dvh] left-1/2 w-full max-w-96 -translate-x-1/2 text-center font-circular-web text-lg text-ink-soft md:max-w-[34rem];
+  }
+
+  .about-image {
+    @apply absolute left-1/2 top-0 z-20 h-[60vh] w-96 origin-center -translate-x-1/2 overflow-hidden rounded-3xl md:w-[30vw];
+  }
+
+  .animated-title {
+    @apply flex flex-col gap-1 text-6xl uppercase leading-[.85] text-ink sm:px-32 md:text-[5.4rem];
+    letter-spacing: -0.02em;
+  }
+
+  .animated-word {
+    @apply special-font font-grotesk font-bold;
+    opacity: 0;
+  }
+
+  .bento-tilt_1 {
+    @apply relative border-hsla col-span-2 overflow-hidden rounded-2xl transition-transform duration-300 ease-out;
+  }
+
+  .bento-tilt_2 {
+    @apply relative col-span-1 row-span-1 overflow-hidden rounded-2xl transition-transform duration-300 ease-out;
+  }
+
+  .bento-title {
+    @apply uppercase md:text-6xl text-4xl font-bold font-grotesk;
+    letter-spacing: -0.02em;
+    text-shadow:
+      0 1px 3px rgba(9, 6, 18, 0.5),
+      0 4px 20px rgba(9, 6, 18, 0.35);
+  }
+
+  .story-img-container {
+    @apply relative md:h-dvh h-[90vh] w-full;
+  }
+
+  .story-img-mask {
+    @apply absolute left-0 top-0 size-full overflow-hidden md:left-[20%] md:top-[-10%] md:size-4/5;
+    clip-path: polygon(4% 0, 83% 21%, 100% 73%, 0% 100%);
+  }
+
+  .story-img-content {
+    @apply absolute w-full md:h-dvh h-[50dvh] opacity-100 left-10 top-16 md:left-0 md:top-10 lg:left-[-300px] lg:top-[-100px];
+    transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) rotateZ(0) scale(1);
+  }
+
+  .sword-man-clip-path {
+    clip-path: polygon(16% 0, 89% 15%, 75% 100%, 0 97%);
+  }
+
+  .contact-clip-path-1 {
+    clip-path: polygon(25% 0%, 74% 0, 69% 64%, 34% 73%);
+  }
+
+  .contact-clip-path-2 {
+    clip-path: polygon(29% 15%, 85% 30%, 50% 100%, 10% 64%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Nexa VPN — media fallbacks (shown when a video/image file is absent) */
+/* ------------------------------------------------------------------ */
+
+/* Animated abstract purple "network" backdrop used behind hero/feature
+   slots so the screen is never blank if a video file is missing. */
+.media-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 60% at 20% 20%, rgba(157, 140, 255, 0.55), transparent 60%),
+    radial-gradient(50% 50% at 80% 30%, rgba(219, 119, 255, 0.45), transparent 60%),
+    radial-gradient(60% 70% at 60% 90%, rgba(90, 140, 255, 0.5), transparent 60%),
+    linear-gradient(135deg, #4e32d8, #6c4dff 45%, #17131f);
+  overflow: hidden;
+}
+
+/* Static perspective grid. No animation and no `will-change` — with ~10 of
+   these on the page, permanently promoted animated layers were the main cause
+   of scroll jank. A static overlay costs nothing after the first paint. */
+.media-fallback::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(400px) rotateX(55deg);
+  opacity: 0.4;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Soft light fallback for image tiles */
+.img-fallback {
+  background:
+    radial-gradient(80% 80% at 30% 20%, rgba(157, 140, 255, 0.35), transparent 60%),
+    radial-gradient(70% 70% at 80% 80%, rgba(219, 119, 255, 0.3), transparent 60%),
+    linear-gradient(135deg, #ece8ff, #f7f5ff);
+}
+
+/* Live server indicator (replaces the audio bars) */
+.pulse-dot {
+  @apply relative inline-block size-2 rounded-full;
+  background: var(--success);
+}
+.pulse-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--success);
+  animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.net-bar {
+  @apply h-1 w-px rounded-full;
+  background: var(--primary);
+  transition: all 0.2s ease-in-out;
+}
+.net-bar.active {
+  animation: net-bar 0.9s ease infinite;
+}
+@keyframes net-bar {
+  0% {
+    height: 4px;
+  }
+  50% {
+    height: 16px;
+  }
+  100% {
+    height: 4px;
+  }
+}
+
+/* Loader */
+.three-body {
+  --uib-size: 40px;
+  --uib-speed: 0.8s;
+  --uib-color: #6c4dff;
+  position: relative;
+  display: inline-block;
+  height: var(--uib-size);
+  width: var(--uib-size);
+  animation: spin78236 calc(var(--uib-speed) * 2.5) infinite linear;
+}
+.three-body__dot {
+  position: absolute;
+  height: 100%;
+  width: 30%;
+}
+.three-body__dot:after {
+  content: "";
+  position: absolute;
+  height: 0%;
+  width: 100%;
+  padding-bottom: 100%;
+  background-color: var(--uib-color);
+  border-radius: 50%;
+}
+.three-body__dot:nth-child(1) {
+  bottom: 5%;
+  left: 0;
+  transform: rotate(60deg);
+  transform-origin: 50% 85%;
+}
+.three-body__dot:nth-child(1)::after {
+  bottom: 0;
+  left: 0;
+  animation: wobble1 var(--uib-speed) infinite ease-in-out;
+  animation-delay: calc(var(--uib-speed) * -0.3);
+}
+.three-body__dot:nth-child(2) {
+  bottom: 5%;
+  right: 0;
+  transform: rotate(-60deg);
+  transform-origin: 50% 85%;
+}
+.three-body__dot:nth-child(2)::after {
+  bottom: 0;
+  left: 0;
+  animation: wobble1 var(--uib-speed) infinite calc(var(--uib-speed) * -0.15)
+    ease-in-out;
+}
+.three-body__dot:nth-child(3) {
+  bottom: -5%;
+  left: 0;
+  transform: translateX(116.666%);
+}
+.three-body__dot:nth-child(3)::after {
+  top: 0;
+  left: 0;
+  animation: wobble2 var(--uib-speed) infinite ease-in-out;
+}
+@keyframes spin78236 {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wobble1 {
+  0%,
+  100% {
+    transform: translateY(0%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-66%) scale(0.65);
+    opacity: 0.8;
+  }
+}
+@keyframes wobble2 {
+  0%,
+  100% {
+    transform: translateY(0%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(66%) scale(0.65);
+    opacity: 0.8;
+  }
+}
+
+/* Pricing cards reveal — opacity only so it never fights the cards' own
+   hover/scale transforms. Hidden state applies only after JS marks the grid
+   `reveal-ready`, so cards stay visible if the script never runs. */
+.pricing-grid.reveal-ready .plan-card {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.pricing-grid.reveal-ready.in-view .plan-card {
+  opacity: 1;
+}
+.pricing-grid.reveal-ready.in-view .plan-card:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.pricing-grid.reveal-ready.in-view .plan-card:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+/* Accordion (FAQ) */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+.faq-answer.open {
+  grid-template-rows: 1fr;
+}
+.faq-answer > div {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/* Accessibility: respect reduced motion                              */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .media-fallback,
+  .media-fallback::after {
+    animation: none !important;
+  }
+}

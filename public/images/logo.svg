@@ -1,0 +1,23 @@
+<svg width="140" height="40" viewBox="0 0 140 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nexa VPN">
+  <defs>
+    <linearGradient id="nexaGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9d8cff"/>
+      <stop offset="0.55" stop-color="#6c4dff"/>
+      <stop offset="1" stop-color="#4e32d8"/>
+    </linearGradient>
+    <linearGradient id="nexaPink" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#db77ff"/>
+      <stop offset="1" stop-color="#6c4dff"/>
+    </linearGradient>
+  </defs>
+  <!-- Secured tunnel mark: nested rounded squares forming an "N" motion path -->
+  <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#nexaGrad)"/>
+  <rect x="2" y="2" width="36" height="36" rx="11" fill="none" stroke="url(#nexaPink)" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Abstract N as a moving data path -->
+  <path d="M12 28 L12 12 L28 28 L28 12" stroke="#f8f6ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="12" cy="12" r="2.4" fill="#db77ff"/>
+  <circle cx="28" cy="28" r="2.4" fill="#5a8cff"/>
+  <!-- Wordmark -->
+  <text x="48" y="21" font-family="'Space Grotesk', sans-serif" font-size="18" font-weight="700" fill="#19151f" letter-spacing="-0.5">Nexa</text>
+  <text x="48" y="34" font-family="'Manrope', sans-serif" font-size="9" font-weight="600" fill="#6c4dff" letter-spacing="3">VPN</text>
+</svg>
